@@ -31,10 +31,10 @@ double getDouble()
 {
     double value = 0.0;
     if (scanf("%lf",&value) != 1)
-        {
-            printf("Error");
-            exit(1);
-        }
+    {
+        printf("Error");
+        exit(1);
+    }
     return value;
 }
 
@@ -42,16 +42,11 @@ double y(const double x)
 {
     const double a = 20.3;
     if (x>1)
-        {
-            return log10(x + 1);
-        }
-    if (x<=1)
-        {
-            return  sin(2.0) * sqrt(fabs(a * x));
-        }
+    {
+        return log10(x + 1);
+    }
     else
     {
-        printf("Error");
-        exit(1);
+         return  sin(2.0) * sqrt(fabs(a * x));
     }
 }
