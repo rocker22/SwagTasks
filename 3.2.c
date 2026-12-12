@@ -51,6 +51,26 @@ double sumN(const int n);
 double sumE(const double e);
 
 /**
+ * @brief Проверяет, что делитель не равен нулю.
+ * @param b Проверяемый делитель.
+ */
+void checkNonZero(const int b);
+
+/**
+ * @brief Вычисляет сумму цифр трехзначного числа.
+ * @param number Трехзначное число от 100 до 999.
+ * @return Сумма цифр переданного числа.
+ */
+int getDigitSum(const int number);
+
+/**
+ * @brief Находит и выводит все трехзначные числа с суммой цифр A, делящиеся на B.
+ * @param a Заданная сумма цифр.
+ * @param b Заданный делитель.
+ */
+void printThreeDigitNumbers(const int a, const int b);
+
+/**
  * @brief Точка входа в программу.
  * @return Код завершения программы (0 при успешном выполнении).
  */
@@ -62,7 +82,13 @@ int main(void)
     checkEpsilon(e);
 
     printf("Sum for n = %d is: %lf\n", n, sumN(n));
-    printf("Sum of elements >= %lf is: %lf\n", e, sumE(e));
+    printf("Sum of elements >= %lf is: %lf\n\n", e, sumE(e));
+
+    int a = getInt("Enter A (digit sum): ");
+    int b = getInt("Enter B (divisor): ");
+    checkNonZero(b);
+
+    printThreeDigitNumbers(a, b);
 
     return 0;
 }
@@ -142,4 +168,42 @@ double sumE(const double e)
         a *= getCoef(i);
     }
     return result;
+}
+
+void checkNonZero(const int b)
+{
+    if (b == 0)
+    {
+        printf("Error, B cannot be zero\n");
+        exit(1);
+    }
+}
+
+int getDigitSum(const int number)
+{
+    int hundreds = number / 100;
+    int tens = (number / 10) % 10;
+    int units = number % 10;
+    return hundreds + tens + units;
+}
+
+void printThreeDigitNumbers(const int a, const int b)
+{
+    int found = 0;
+    printf("Three-digit numbers with digit sum %d divisible by %d:\n", a, b);
+
+    for (int i = 100; i <= 999; i++)
+    {
+        if (getDigitSum(i) == a && i % b == 0)
+        {
+            printf("%d ", i);
+            found = 1;
+        }
+    }
+
+    if (!found)
+    {
+        printf("None");
+    }
+    printf("\n");
 }
