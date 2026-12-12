@@ -62,6 +62,11 @@ int getDigitsSum(int number);
  */
 bool checkNumberCondition(const int number, const int a);
 
+
+/**
+ * @brief Точка входа в программу.
+ * @return Код завершения программы (0 при успешном выполнении).
+ */
 int main()
 {
     printf("Task 1\n");
