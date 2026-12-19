@@ -4,6 +4,13 @@
 #include <float.h>
 
 /**
+ * @brief   Считывает вещественное число с клавиатуры и проверяет корректность ввода.
+ * @param   prompt Сообщение-подсказка для пользователя.
+ * @return  Считанное значение типа double.
+ */
+double inputDouble(const char *prompt);
+
+/**
  * @brief   Проверяет корректность шага табулирования.
  * @param   step Значение шага табулирования.
  * @return  Функция не возвращает значений (void).
@@ -35,7 +42,7 @@ double getY(const double x);
 /**
  * @brief   Вычисляет сумму функционального ряда в точке x с заданной точностью.
  * @param   x   Значение аргумента функции.
- * @param   eps Заданная точность вычислений (порог отбрасывания членов ряда).
+ * @param   eps Заданная точность вычислений (порог точности приближения к y(x)).
  * @return  Вычисленная сумма ряда S(x).
  */
 double getSeriesSum(const double x, const double eps);
@@ -46,26 +53,38 @@ double getSeriesSum(const double x, const double eps);
  */
 int main()
 {
-    const double X_BEGIN = 0.1;
-    const double X_END = 1.0;
-    const double STEP = 0.1;
-    const double EPS = 1e-4;
+    double xBegin = inputDouble("Enter X_BEGIN: ");
+    double xEnd = inputDouble("Enter X_END: ");
+    double step = inputDouble("Enter STEP: ");
+    double eps = inputDouble("Enter EPS: ");
 
-    checkStep(STEP);
-    checkSegment(X_BEGIN, X_END);
-    checkEpsilon(EPS);
+    checkStep(step);
+    checkSegment(xBegin, xEnd);
+    checkEpsilon(eps);
 
     printf("%-12s | %-15s | %-15s\n", "x", "y(x)", "S(x)");
     printf("-----------------------------------------------\n");
 
-    for (double x = X_BEGIN; x <= X_END + DBL_EPSILON; x += STEP)
+    for (double x = xBegin; x <= xEnd + DBL_EPSILON; x += step)
     {
         double exactValue = getY(x);
-        double seriesValue = getSeriesSum(x, EPS);
+        double seriesValue = getSeriesSum(x, eps);
         printf("%-12.6lf | %-15.6lf | %-15.6lf\n", x, exactValue, seriesValue);
     }
 
     return 0;
+}
+
+double inputDouble(const char *prompt)
+{
+    double value = 0.0;
+    printf("%s", prompt);
+    if (scanf("%lf", &value) != 1)
+    {
+        printf("Error, invalid input\n");
+        exit(1);
+    }
+    return value;
 }
 
 void checkStep(const double step)
@@ -106,12 +125,12 @@ double getSeriesSum(const double x, const double eps)
     double term = 1.0; // Нулевой член ряда (n = 0)
     int n = 1;
 
-    while (fabs(term) >= eps)
+    do
     {
         sum += term;
         term *= (x * x) / ((2.0 * n - 1.0) * (2.0 * n));
         n++;
-    }
+    } while (!(fabs(getY(x) - sum) < eps));
 
     return sum;
 }
